@@ -132,6 +132,16 @@ For the Bravero setup, use `vamsee.krishna@bravero.ai` as:
 - the `BRAVERO_NOTIFICATION_EMAIL` value if you want form submissions delivered to that inbox
 - the mailbox/calendar owner for `primary`, unless you intentionally use a different Google Calendar ID
 
+## Deploying to Hostinger
+
+The live site at bravero.ai runs on Hostinger as a Node.js (Next.js) app. Use these build settings: Next.js, Node 22, npm, output directory `.next`, build script `build:hostinger`.
+
+- `build:hostinger` runs `next build --webpack`. Plain `next build` uses Turbopack, which crashes on Hostinger's build servers.
+- Don't use `npm run build` for Hostinger; it builds for the old ChatGPT Sites/Cloudflare set-up.
+- Hostinger applies environment variables when it builds the app. After changing them in hPanel, redeploy; a restart is not enough.
+
+See [docs/incidents/2026-11-30-website-and-email-outage.md](docs/incidents/2026-11-30-website-and-email-outage.md) for the outage this caused and the DNS records email depends on.
+
 ## Learn More
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
